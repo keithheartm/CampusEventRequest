@@ -1,0 +1,238 @@
+﻿
+@model IEnumerable<CampusEventRequest.Models.EventRequest>
+
+@{
+    ViewData["Title"] = "Event Requests";
+
+    var canReview = User.IsInRole("SAOPersonnel");
+}
+
+<div class="page-intro">
+
+    <span class="eyebrow">REQUEST MANAGEMENT</span>
+
+    <h1>Event Requests</h1>
+
+    <p>
+        @(canReview
+            ? "Review and evaluate submitted campus event applications."
+            : "Monitor submitted campus event applications.")
+    </p>
+
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="user-alert success-alert">
+
+        @TempData["Success"]
+
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="user-alert error-alert">
+
+        @TempData["Error"]
+
+    </div>
+}
+
+<section class="panel">
+
+    <div class="panel-heading">
+
+        <div>
+
+            <h2>All Requests</h2>
+
+            <p class="user-muted">
+
+                Search, filter and view submitted applications.
+
+            </p>
+
+        </div>
+
+        <span class="user-count">
+            @Model.Count() records
+        </span>
+
+    </div>
+
+    <!-- Search and Filter -->
+
+    <form asp-action="Index"
+          method="get"
+          class="student-filter">
+
+        <input type="search"
+               name="searchTerm"
+               value="@ViewBag.SearchTerm"
+               class="user-input"
+               placeholder="Search event, applicant or organization..." />
+
+        <select name="statusFilter"
+                class="user-input">
+
+            @foreach (var status in new[]
+            {
+                "All",
+                "Pending",
+                "Approved",
+                "Rejected"
+            })
+            {
+                <option value="@status"
+                        selected="@(ViewBag.StatusFilter == status)">
+
+                    @(status == "All"
+                        ? "All Statuses"
+                        : status)
+
+                </option>
+            }
+
+        </select>
+
+        <button type="submit"
+                class="user-btn primary-btn">
+
+            Apply Filters
+
+        </button>
+
+        <a asp-action="Index"
+           class="user-btn secondary-btn">
+
+            Reset
+
+        </a>
+
+    </form>
+
+    <!-- Event Requests Table -->
+
+    <div class="table-responsive">
+
+        <table class="user-table sao-request-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Event Title</th>
+
+                    <th>Organization</th>
+
+                    <th>Applicant</th>
+
+                    <th>Venue</th>
+
+                    <th>Event Date</th>
+
+                    <th>Status</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var request in Model)
+                {
+                    <tr>
+
+                        <td>
+
+                            <strong>
+                                @request.EventTitle
+                            </strong>
+
+                            <small class="table-subtitle">
+                                @request.EventCategory?.CategoryName
+                            </small>
+
+                        </td>
+
+                        <td>
+                            @request.OrganizationName
+                        </td>
+
+                        <td>
+                            @request.User?.FirstName
+                            @request.User?.LastName
+                        </td>
+
+                        <td>
+                            @request.Venue?.VenueName
+                        </td>
+
+                        <td>
+                            @request.EventStart.ToString("MMM dd, yyyy")
+                        </td>
+
+                        <td>
+
+                            <span class="status-pill @request.Status.ToLowerInvariant()">
+
+                                @request.Status
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <a asp-action="Details"
+                               asp-route-id="@request.EventRequestId"
+                               class="user-btn secondary-btn">
+
+                                @(canReview &&
+                                  request.Status == "Pending"
+                                    ? "Review"
+                                    : "View")
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+                }
+
+                @if (!Model.Any())
+                {
+                    <tr>
+
+                        <td colspan="7">
+
+                            <div class="request-empty">
+
+                                <span class="empty-icon">▤</span>
+
+                                <h3>No event requests found</h3>
+
+                                <p>
+
+                                    There are no matching applications.
+                                    Try changing the search filters.
+
+                                </p>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>

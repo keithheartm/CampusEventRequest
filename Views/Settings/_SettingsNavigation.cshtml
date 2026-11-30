@@ -1,0 +1,39 @@
+
+@{
+    var currentAction = ViewContext.RouteData
+        .Values["action"]?.ToString();
+}
+
+<div class="settings-navigation">
+
+    <a asp-action="Index"
+       class="@(currentAction == "Index" ? "active" : "")">
+
+        General Settings
+
+    </a>
+
+    <a asp-action="Profile"
+       class="@(currentAction == "Profile" ? "active" : "")">
+
+        Account Profile
+
+    </a>
+
+    <a asp-action="Security"
+       class="@(currentAction == "Security" ? "active" : "")">
+
+        Security
+
+    </a>
+
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="user-alert success-alert">
+
+        @TempData["Success"]
+
+    </div>
+}

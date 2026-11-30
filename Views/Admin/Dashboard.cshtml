@@ -1,0 +1,195 @@
+
+@model CampusEventRequest.ViewModels.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+
+    var total = Model.TotalRequests;
+
+    double Percent(int count) =>
+        total == 0 ? 0 : 100.0 * count / total;
+}
+
+<div class="page-intro">
+
+    <h1>Dashboard</h1>
+
+    <p>
+        Overview of campus event requests and student accounts.
+    </p>
+
+</div>
+
+<!-- Summary Cards -->
+
+<div class="metric-grid">
+
+    <div class="metric">
+        <span>Total Requests</span>
+        <strong>@total</strong>
+    </div>
+
+    <div class="metric">
+        <span>Pending</span>
+
+        <strong class="pending">
+            @Model.PendingRequests
+        </strong>
+    </div>
+
+    <div class="metric">
+        <span>Approved</span>
+
+        <strong class="approved">
+            @Model.ApprovedRequests
+        </strong>
+    </div>
+
+    <div class="metric">
+        <span>Rejected</span>
+
+        <strong class="rejected">
+            @Model.RejectedRequests
+        </strong>
+    </div>
+
+</div>
+
+<!-- Request Distribution -->
+
+<section class="panel">
+
+    <h2>Request Distribution</h2>
+
+    @foreach (var item in new[]
+    {
+        ("Approved", Model.ApprovedRequests, "approved"),
+        ("Pending", Model.PendingRequests, "pending"),
+        ("Rejected", Model.RejectedRequests, "rejected")
+    })
+    {
+        <div class="distribution-row">
+
+            <span>@item.Item1</span>
+
+            <progress class="@item.Item3"
+                      value="@item.Item2"
+                      max="@(Math.Max(1, total))">
+
+                @item.Item2
+
+            </progress>
+
+            <span>
+                @Percent(item.Item2).ToString("0.#")%
+            </span>
+
+        </div>
+    }
+
+</section>
+
+<!-- Recent Event Requests -->
+
+<section class="panel">
+
+    <div class="panel-heading">
+
+        <h2>Recent Requests</h2>
+
+        <a asp-controller="EventRequests"
+           asp-action="Index">
+
+            View all
+
+        </a>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table align-middle">
+
+            <thead>
+
+                <tr>
+                    <th>Event</th>
+                    <th>Student</th>
+                    <th>Status</th>
+                    <th>Submitted</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var request in Model.RecentRequests)
+                {
+                    <tr>
+
+                        <td>
+
+                            <a asp-controller="EventRequests"
+                               asp-action="Details"
+                               asp-route-id="@request.EventRequestId">
+
+                                @request.EventTitle
+
+                            </a>
+
+                        </td>
+
+                        <td>@request.StudentName</td>
+
+                        <td>
+
+                            <span class="status-pill @request.Status.ToLowerInvariant()">
+
+                                @request.Status
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            @request.SubmittedAt.ToString("MMM dd, yyyy")
+
+                        </td>
+
+                    </tr>
+                }
+
+                @if (!Model.RecentRequests.Any())
+                {
+                    <tr>
+
+                        <td colspan="4"
+                            class="text-muted text-center py-4">
+
+                            No event requests yet.
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- Registered Students -->
+
+<div class="panel">
+
+    <h2>Registered Students</h2>
+
+    <strong class="fs-3">
+        @Model.TotalStudents
+    </strong>
+
+</div>

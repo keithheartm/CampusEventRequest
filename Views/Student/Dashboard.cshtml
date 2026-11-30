@@ -1,0 +1,170 @@
+
+@model IEnumerable<CampusEventRequest.Models.EventRequest>
+
+@{
+    ViewData["Title"] = "Student Dashboard";
+
+    var total = Model.Count();
+    var pending = Model.Count(r => r.Status == "Pending");
+    var approved = Model.Count(r => r.Status == "Approved");
+    var rejected = Model.Count(r => r.Status == "Rejected");
+}
+
+<div class="page-intro user-page-heading">
+
+    <div>
+        <span class="eyebrow">STUDENT WORKSPACE</span>
+        <h1>Dashboard</h1>
+
+        <p>
+            Submit and monitor your campus event applications.
+        </p>
+    </div>
+
+    <a asp-action="Create"
+       class="user-btn primary-btn">
+
+        + Submit Request
+
+    </a>
+
+</div>
+
+<div class="metric-grid">
+
+    <div class="metric">
+        <span>My Requests</span>
+        <strong>@total</strong>
+    </div>
+
+    <div class="metric">
+        <span>Pending</span>
+        <strong class="pending">@pending</strong>
+    </div>
+
+    <div class="metric">
+        <span>Approved</span>
+        <strong class="approved">@approved</strong>
+    </div>
+
+    <div class="metric">
+        <span>Rejected</span>
+        <strong class="rejected">@rejected</strong>
+    </div>
+
+</div>
+
+<section class="panel">
+
+    <h2>Request Overview</h2>
+
+    @foreach (var item in new[]
+    {
+        ("Approved", approved, "approved"),
+        ("Pending", pending, "pending"),
+        ("Rejected", rejected, "rejected")
+    })
+    {
+        <div class="distribution-row">
+
+            <span>@item.Item1</span>
+
+            <progress class="@item.Item3"
+                      value="@item.Item2"
+                      max="@Math.Max(total, 1)">
+            </progress>
+
+            <span>
+                @(total == 0
+                    ? "0"
+                    : (100.0 * item.Item2 / total)
+                        .ToString("0.#"))%
+            </span>
+
+        </div>
+    }
+
+</section>
+
+<section class="panel">
+
+    <div class="panel-heading">
+
+        <h2>Recent Requests</h2>
+
+        <a asp-action="MyRequests">View all</a>
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="request-empty">
+
+            <span class="empty-icon">▤</span>
+
+            <h3>No event requests yet</h3>
+
+            <p>
+                Submit your first campus event application.
+            </p>
+
+            <a asp-action="Create"
+               class="user-btn primary-btn">
+
+                Submit Request
+
+            </a>
+
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+
+            <table class="user-table">
+
+                <thead>
+                    <tr>
+                        <th>Event</th>
+                        <th>Event Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model.Take(5))
+                    {
+                        <tr>
+
+                            <td>@item.EventTitle</td>
+
+                            <td>
+                                @item.EventStart.ToString("MMM dd, yyyy")
+                            </td>
+
+                            <td>
+                                <span class="status-pill @item.Status.ToLowerInvariant()">
+                                    @item.Status
+                                </span>
+                            </td>
+
+                            <td>
+                                <a asp-action="Details"
+                                   asp-route-id="@item.EventRequestId">
+                                    View
+                                </a>
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+</section>

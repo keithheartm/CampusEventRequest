@@ -1,0 +1,466 @@
+﻿
+@model CampusEventRequest.Models.EventRequest
+
+@{
+    ViewData["Title"] = "Request Review";
+
+    var canReview =
+        User.IsInRole("SAOPersonnel") &&
+        Model.Status == "Pending";
+}
+
+<div class="page-intro user-page-heading">
+
+    <div>
+
+        <span class="eyebrow">REQUEST EVALUATION</span>
+
+        <h1>Event Request Details</h1>
+
+        <p>Application #@Model.EventRequestId</p>
+
+    </div>
+
+    <a asp-action="Index"
+       class="user-btn secondary-btn">
+
+        Back to Requests
+
+    </a>
+
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="user-alert success-alert">
+        @TempData["Success"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="user-alert error-alert">
+        @TempData["Error"]
+    </div>
+}
+
+<div class="request-details-grid">
+
+    <div>
+
+        <!-- Applicant Information -->
+
+        <section class="panel">
+
+            <h2>Applicant Information</h2>
+
+            <div class="detail-grid">
+
+                <div class="detail-item">
+
+                    <span>Applicant Name</span>
+
+                    <strong>
+                        @Model.User?.FirstName
+                        @Model.User?.LastName
+                    </strong>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <span>Email Address</span>
+
+                    <strong>@Model.User?.Email</strong>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <span>Organization</span>
+
+                    <strong>@Model.OrganizationName</strong>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <span>Contact Number</span>
+
+                    <strong>@Model.ContactNumber</strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Event Information -->
+
+        <section class="panel">
+
+            <div class="panel-heading">
+
+                <h2>Event Information</h2>
+
+                <span class="status-pill @Model.Status.ToLowerInvariant()">
+
+                    @Model.Status
+
+                </span>
+
+            </div>
+
+            <div class="detail-item">
+
+                <span>Event Title</span>
+
+                <strong>@Model.EventTitle</strong>
+
+            </div>
+
+            <div class="detail-item">
+
+                <span>Description</span>
+
+                <p>@Model.Description</p>
+
+            </div>
+
+            <div class="detail-grid">
+
+                <div class="detail-item">
+
+                    <span>Event Category</span>
+
+                    <strong>
+                        @Model.EventCategory?.CategoryName
+                    </strong>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <span>Proposed Venue</span>
+
+                    <strong>
+                        @Model.Venue?.VenueName
+                    </strong>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <span>Start Date and Time</span>
+
+                    <strong>
+                        @Model.EventStart.ToString("MMM dd, yyyy - hh:mm tt")
+                    </strong>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <span>End Date and Time</span>
+
+                    <strong>
+                        @Model.EventEnd.ToString("MMM dd, yyyy - hh:mm tt")
+                    </strong>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <span>Expected Attendees</span>
+
+                    <strong>@Model.ExpectedAttendees</strong>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <span>Venue Capacity</span>
+
+                    <strong>@Model.Venue?.Capacity</strong>
+
+                </div>
+
+            </div>
+
+            <div class="detail-item">
+
+                <span>Special Requirements</span>
+
+                <p>
+                    @(Model.SpecialRequirements ?? "None")
+                </p>
+
+            </div>
+
+            <div class="detail-item">
+
+                <span>Submission Date</span>
+
+                <strong>
+                    @Model.SubmittedAt.ToString("MMMM dd, yyyy")
+                </strong>
+
+            </div>
+
+        </section>
+
+        <!-- Supporting Documents -->
+
+        <section class="panel">
+
+            <div class="panel-heading">
+
+                <h2>Supporting Documents</h2>
+
+                <span class="user-count">
+
+                    @Model.SupportingDocuments.Count files
+
+                </span>
+
+            </div>
+
+            @foreach (var document in Model.SupportingDocuments)
+            {
+                <div class="document-row">
+
+                    <span class="document-file-icon">
+                        PDF
+                    </span>
+
+                    <div class="document-information">
+
+                        <strong>
+                            @document.OriginalFileName
+                        </strong>
+
+                        <small>
+
+                            @((document.FileSize / 1024.0).ToString("N1")) KB
+
+                            ·
+
+                            @document.UploadedAt.ToString("MMM dd, yyyy")
+
+                        </small>
+
+                    </div>
+
+                    <a asp-controller="Documents"
+                       asp-action="Download"
+                       asp-route-id="@document.SupportingDocumentId"
+                       class="user-btn secondary-btn">
+
+                        Download
+
+                    </a>
+
+                </div>
+            }
+
+            @if (!Model.SupportingDocuments.Any())
+            {
+                <div class="user-alert error-alert">
+
+                    No supporting documents were submitted.
+
+                </div>
+            }
+
+        </section>
+
+    </div>
+
+    <div>
+
+        <!-- Review and Evaluation -->
+
+        <section class="panel">
+
+            <h2>Review and Evaluation</h2>
+
+            @if (canReview)
+            {
+                <p class="user-muted">
+
+                    Review the event information and supporting
+                    documents before submitting your decision.
+
+                </p>
+
+                <form asp-action="UpdateStatus"
+                      method="post">
+
+                    <input type="hidden"
+                           name="id"
+                           value="@Model.EventRequestId" />
+
+                    <div class="user-field">
+
+                        <label for="remarks">
+
+                            Remarks / Feedback
+
+                        </label>
+
+                        <textarea id="remarks"
+                                  name="remarks"
+                                  rows="5"
+                                  maxlength="1000"
+                                  class="user-input"
+                                  placeholder="Enter feedback or reason for rejection..."></textarea>
+
+                        <small class="user-muted">
+
+                            Remarks are required when rejecting an application.
+
+                        </small>
+
+                    </div>
+
+                    <div class="review-buttons">
+
+                        <button type="submit"
+                                name="status"
+                                value="Approved"
+                                class="review-approve"
+                                onclick="return confirm('Approve this event request?');">
+
+                            Approve Request
+
+                        </button>
+
+                        <button type="submit"
+                                name="status"
+                                value="Rejected"
+                                class="review-reject"
+                                onclick="return confirm('Reject this event request?');">
+
+                            Reject Request
+
+                        </button>
+
+                    </div>
+
+                </form>
+            }
+            else
+            {
+                <div class="detail-item">
+
+                    <span>Current Status</span>
+
+                    <span class="status-pill @Model.Status.ToLowerInvariant()">
+
+                        @Model.Status
+
+                    </span>
+
+                </div>
+
+                <div class="request-note">
+
+                    @if (User.IsInRole("Administrator"))
+                    {
+                        <text>
+                            Administrator access is read-only.
+                            Event decisions are handled by SAO Personnel.
+                        </text>
+                    }
+                    else
+                    {
+                        <text>
+                            This application has already been reviewed.
+                        </text>
+                    }
+
+                </div>
+            }
+
+        </section>
+
+        <!-- SAO Feedback -->
+
+        <section class="panel">
+
+            <h2>SAO Feedback</h2>
+
+            @if (string.IsNullOrWhiteSpace(Model.AdminRemarks))
+            {
+                <p class="user-muted">
+
+                    No feedback has been provided yet.
+
+                </p>
+            }
+            else
+            {
+                <div class="request-note">
+
+                    @Model.AdminRemarks
+
+                </div>
+            }
+
+        </section>
+
+        <!-- Request History -->
+
+        <section class="panel">
+
+            <h2>Request History</h2>
+
+            <div class="request-timeline">
+
+                @foreach (var history in Model.RequestStatusHistories
+                    .OrderByDescending(h => h.ChangedAt))
+                {
+                    <div class="timeline-item">
+
+                        <span class="timeline-dot"></span>
+
+                        <strong>
+
+                            @history.NewStatus
+
+                        </strong>
+
+                        <small>
+
+                            @history.ChangedAt.ToString("MMM dd, yyyy - hh:mm tt")
+
+                        </small>
+
+                        <small>
+
+                            By: @history.ChangedByUser?.FirstName
+                            @history.ChangedByUser?.LastName
+
+                        </small>
+
+                        <p>@history.Remarks</p>
+
+                    </div>
+                }
+
+                @if (!Model.RequestStatusHistories.Any())
+                {
+                    <p class="user-muted">
+
+                        No request history available.
+
+                    </p>
+                }
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>

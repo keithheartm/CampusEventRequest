@@ -1,0 +1,162 @@
+﻿
+@model List<CampusEventRequest.Models.EventCategory>
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Event Categories";
+}
+
+
+@section Styles {
+<link rel="stylesheet" href="~/css/event-categories.css" asp-append-version="true" />
+}
+
+    <div class="page-container">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">ADMINISTRATION</p>
+                <h1>Event Categories</h1>
+                <p class="subtitle">
+                    Organize and manage the types of campus events.
+                </p>
+            </div>
+
+            <a asp-controller="EventCategories"
+               asp-action="Create"
+               class="btn btn-primary">
+                + Add Category
+            </a>
+        </header>
+
+        <nav class="breadcrumb">
+            <a asp-controller="Admin" asp-action="Dashboard">
+                Dashboard
+            </a>
+            <span>/</span>
+            <span>Event Categories</span>
+        </nav>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert success">
+                @TempData["Success"]
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert error">
+                @TempData["Error"]
+            </div>
+        }
+
+        <section class="content-card">
+            <div class="section-heading">
+                <div>
+                    <h2>Category Directory</h2>
+                    <p>View, search, and manage event categories.</p>
+                </div>
+                <span class="count">
+                    @Model.Count categories
+                </span>
+            </div>
+
+            <form asp-action="Index" method="get" class="search-form">
+                <input type="text"
+                       name="searchTerm"
+                       value="@ViewBag.SearchTerm"
+                       placeholder="Search category or description..." />
+
+                <button type="submit" class="btn btn-primary">
+                    Search
+                </button>
+
+                <a asp-action="Index" class="btn btn-light">
+                    Clear
+                </a>
+            </form>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category Name</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                            <th class="actions-heading">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Count > 0)
+                        {
+                            foreach (var category in Model)
+                            {
+                                <tr>
+                                    <td class="category-name">
+                                        @category.CategoryName
+                                    </td>
+                                    <td>
+                                        @(string.IsNullOrWhiteSpace(category.Description)
+                                            ? "No description"
+                                            : category.Description)
+                                    </td>
+                                    <td>
+                                        @if (category.IsActive)
+                                        {
+                                            <span class="status active">
+                                                Active
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="status inactive">
+                                                Inactive
+                                            </span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <div class="action-group">
+                                            <a asp-action="Edit"
+                                               asp-route-id="@category.EventCategoryId"
+                                               class="action-link">
+                                                Edit
+                                            </a>
+
+                                            <form asp-action="ToggleStatus"
+                                                  asp-route-id="@category.EventCategoryId"
+                                                  method="post">
+                                                @Html.AntiForgeryToken()
+
+                                                <button type="submit"
+                                                        class="action-link toggle">
+                                                    @(category.IsActive
+                                                        ? "Deactivate"
+                                                        : "Activate")
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="empty-state">
+                                    <strong>No categories found.</strong>
+                                    <p>Add a category or try another search.</p>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <a asp-controller="Admin"
+           asp-action="Dashboard"
+           class="back-link">
+            â† Back to Dashboard
+        </a>
+    </div>
+

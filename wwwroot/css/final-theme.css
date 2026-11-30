@@ -1,0 +1,947 @@
+
+/* ==========================================
+   CAMPUS EVENT REQUEST
+   FINAL SYSTEM THEME
+   ========================================== */
+
+:root {
+    --forest: #263523;
+    --olive: #43563c;
+    --primary: #304632;
+    --ink: #293329;
+    --paper: #f7f6f0;
+    --muted: #788778;
+    --line: #e3e4da;
+    --white: #ffffff;
+    --soft: #eeefe9;
+
+    --success: #24764b;
+    --warning: #946600;
+    --danger: #a74343;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================
+   WORKSPACE LAYOUT
+   ========================================== */
+
+.workspace {
+    display: flex;
+    min-height: 100vh;
+    align-items: flex-start;
+}
+
+.workspace-main {
+    flex: 1;
+    min-width: 0;
+    min-height: 100vh;
+    background: var(--paper);
+}
+
+.workspace-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 72px;
+    padding: 18px 40px;
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.workspace-content {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 36px 40px;
+}
+
+.workspace-footer {
+    padding: 20px 40px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* ==========================================
+   SIDEBAR
+   ========================================== */
+
+.workspace-sidebar {
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    width: 260px;
+    flex: 0 0 260px;
+    height: 100vh;
+    height: 100dvh;
+    padding: 26px 18px;
+    overflow-y: auto;
+    background: var(--forest);
+    color: var(--white);
+    scrollbar-width: thin;
+}
+
+.workspace-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 35px;
+    padding: 0 8px;
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #edeee1;
+    color: var(--forest);
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.workspace-brand strong {
+    display: block;
+    font-size: 16px;
+    letter-spacing: 1px;
+    color: var(--white);
+}
+
+.workspace-brand small {
+    display: block;
+    color: #d2dccb;
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.workspace-sidebar .menu-label {
+    color: #b9c8af;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    padding: 0 12px;
+    margin-bottom: 10px;
+}
+
+.workspace-sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.workspace-sidebar nav a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 46px;
+    padding: 12px 15px;
+    color: #e5eade;
+    border-radius: 8px;
+    font-size: 13px;
+    text-decoration: none;
+    transition: background 0.15s ease;
+}
+
+.workspace-sidebar nav a.selected {
+    background: var(--olive);
+    color: var(--white);
+    font-weight: 600;
+}
+
+.workspace-sidebar nav a:not(.selected):hover {
+    background: #35452f;
+}
+
+.menu-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    flex-shrink: 0;
+    font-size: 17px;
+}
+
+.workspace-sidebar .management-label {
+    margin-top: 23px;
+    margin-bottom: 8px;
+}
+
+.workspace-account {
+    margin-top: auto;
+    padding-top: 22px;
+    flex-shrink: 0;
+}
+
+.workspace-account strong {
+    display: block;
+    color: var(--white);
+    font-size: 13px;
+}
+
+.workspace-account small {
+    display: block;
+    margin-top: 4px;
+    margin-bottom: 14px;
+    color: #d2dccb;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.workspace-account button {
+    width: 100%;
+    min-height: 40px;
+    border: 1px solid #8a9d80;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--white);
+    cursor: pointer;
+}
+
+.workspace-account button:hover {
+    background: var(--olive);
+}
+
+/* ==========================================
+   PAGE HEADINGS
+   ========================================== */
+
+.workspace-content h1 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.25;
+    margin: 0 0 8px;
+}
+
+.workspace-content h2 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.workspace-content h3 {
+    font-weight: 600;
+}
+
+.eyebrow {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 1.7px;
+    margin-bottom: 10px;
+}
+
+.page-intro,
+.page-header {
+    margin-bottom: 28px;
+}
+
+.page-intro p,
+.subtitle,
+.user-muted {
+    color: #647061;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.user-page-heading,
+.report-heading,
+.workspace-content .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+/* ==========================================
+   CARDS AND PANELS
+   ========================================== */
+
+.workspace-content .panel,
+.workspace-content .content-card,
+.workspace-content .form-card,
+.workspace-content .metric {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+.workspace-content .panel,
+.workspace-content .content-card,
+.workspace-content .form-card {
+    padding: 24px;
+    margin-bottom: 22px;
+}
+
+.panel-heading,
+.workspace-content .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.panel-heading h2,
+.section-heading h2 {
+    margin: 0 0 5px;
+}
+
+.panel-heading p,
+.section-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0;
+}
+
+.user-count,
+.workspace-content .count {
+    display: inline-flex;
+    align-items: center;
+    background: #e7ecdf;
+    color: var(--primary);
+    border-radius: 25px;
+    padding: 7px 12px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* ==========================================
+   DASHBOARD CARDS
+   ========================================== */
+
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.metric {
+    padding: 22px;
+    min-height: 116px;
+}
+
+.metric > span {
+    display: block;
+    color: #647061;
+    font-size: 12px;
+    margin-bottom: 13px;
+}
+
+.metric strong {
+    display: block;
+    color: var(--ink);
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.metric strong.approved {
+    color: var(--success);
+}
+
+.metric strong.pending {
+    color: var(--warning);
+}
+
+.metric strong.rejected {
+    color: var(--danger);
+}
+
+/* ==========================================
+   DASHBOARD CHARTS
+   ========================================== */
+
+.distribution-row {
+    display: grid;
+    grid-template-columns: 95px minmax(0, 1fr) 48px;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    font-size: 13px;
+}
+
+.distribution-row progress {
+    appearance: none;
+    -webkit-appearance: none;
+    display: block;
+    width: 100%;
+    height: 10px;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #edf0e8;
+    color: #75966e;
+}
+
+.distribution-row progress::-webkit-progress-bar {
+    background: #edf0e8;
+    border-radius: 20px;
+}
+
+.distribution-row progress::-webkit-progress-value {
+    background: #75966e;
+    border-radius: 20px;
+}
+
+.distribution-row progress.approved {
+    accent-color: #518765;
+}
+
+.distribution-row progress.pending {
+    accent-color: #c5a057;
+}
+
+.distribution-row progress.rejected {
+    accent-color: #c98282;
+}
+
+.distribution-row progress.approved::-webkit-progress-value {
+    background: #518765;
+}
+
+.distribution-row progress.pending::-webkit-progress-value {
+    background: #c5a057;
+}
+
+.distribution-row progress.rejected::-webkit-progress-value {
+    background: #c98282;
+}
+
+.distribution-row progress::-moz-progress-bar {
+    background: #75966e;
+    border-radius: 20px;
+}
+
+.distribution-row progress.approved::-moz-progress-bar {
+    background: #518765;
+}
+
+.distribution-row progress.pending::-moz-progress-bar {
+    background: #c5a057;
+}
+
+.distribution-row progress.rejected::-moz-progress-bar {
+    background: #c98282;
+}
+
+/* ==========================================
+   BUTTONS
+   ========================================== */
+
+.workspace-content .user-btn,
+.workspace-content .btn,
+.workspace-content .review-approve,
+.workspace-content .review-reject {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 10px 16px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.workspace-content .primary-btn,
+.workspace-content .btn-primary,
+.workspace-content .review-approve {
+    background: var(--primary);
+    border: 1px solid var(--primary);
+    color: var(--white);
+}
+
+.workspace-content .primary-btn:hover,
+.workspace-content .btn-primary:hover,
+.workspace-content .review-approve:hover {
+    background: var(--olive);
+    border-color: var(--olive);
+    color: var(--white);
+}
+
+.workspace-content .secondary-btn,
+.workspace-content .btn-light {
+    background: var(--soft);
+    border: 1px solid var(--soft);
+    color: var(--primary);
+}
+
+.workspace-content .secondary-btn:hover,
+.workspace-content .btn-light:hover {
+    background: #e0e6da;
+}
+
+.workspace-content a:not(.btn):not(.user-btn) {
+    color: var(--primary);
+}
+
+/* ==========================================
+   FORMS
+   ========================================== */
+
+.workspace-content .user-field,
+.workspace-content .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 20px;
+}
+
+.workspace-content .user-field label,
+.workspace-content .form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.workspace-content .user-input,
+.workspace-content .form-group input:not([type="checkbox"]),
+.workspace-content .form-group select,
+.workspace-content .form-group textarea,
+.workspace-content .search-form input {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+    background: var(--white);
+    border: 1px solid #dce0d5;
+    border-radius: 7px;
+    color: var(--ink);
+    font: inherit;
+    outline: none;
+}
+
+.workspace-content textarea {
+    resize: vertical;
+}
+
+.workspace-content .user-input:focus,
+.workspace-content .form-group input:focus,
+.workspace-content .form-group textarea:focus,
+.workspace-content .form-group select:focus,
+.workspace-content .search-form input:focus {
+    border-color: #8c9e7f;
+    box-shadow: 0 0 0 3px #8c9e7f22;
+}
+
+.workspace-content .validation-error,
+.workspace-content .validation-summary {
+    color: var(--danger);
+    font-size: 12px;
+}
+
+.workspace-content .form-actions,
+.workspace-content .user-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    border-top: 1px solid var(--line);
+    margin-top: 24px;
+    padding-top: 20px;
+}
+
+.workspace-content .form-container {
+    max-width: 850px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0;
+}
+
+/* ==========================================
+   SEARCH AND FILTERS
+   ========================================== */
+
+.search-form,
+.student-filter,
+.user-search,
+.filter-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0 24px;
+}
+
+.search-form input,
+.student-filter input,
+.user-search input,
+.filter-form input {
+    flex: 1;
+    min-width: 0;
+}
+
+.student-filter select {
+    width: 165px;
+}
+
+/* ==========================================
+   TABLES
+   ========================================== */
+
+.workspace-content .table-responsive,
+.workspace-content .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.workspace-content table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.workspace-content table th {
+    padding: 14px;
+    background: #f4f5ef;
+    color: #647061;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    white-space: nowrap;
+}
+
+.workspace-content table td {
+    padding: 16px 14px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.workspace-content tbody tr:hover {
+    background: #f8f9f5;
+}
+
+/* ==========================================
+   STATUS INDICATORS
+   ========================================== */
+
+.status-pill,
+.workspace-content .status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-pill.approved,
+.workspace-content .status-badge.active,
+.workspace-content .status-badge.available {
+    background: #e2efe7;
+    color: var(--success);
+}
+
+.status-pill.pending {
+    background: #fff3d9;
+    color: var(--warning);
+}
+
+.status-pill.rejected,
+.workspace-content .status-badge.inactive,
+.workspace-content .status-badge.unavailable {
+    background: #fbe8e8;
+    color: var(--danger);
+}
+
+/* ==========================================
+   CATEGORY AND VENUE PAGES
+   ========================================== */
+
+.workspace-content .page-container {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+}
+
+.workspace-content .breadcrumb {
+    display: none;
+}
+
+.workspace-content .back-link {
+    display: inline-block;
+    margin-bottom: 18px;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.workspace-content .actions-heading {
+    text-align: right;
+}
+
+.workspace-content .alert.success {
+    background: #e3eddf;
+    color: var(--primary);
+    border: 1px solid #d5e2cf;
+    border-radius: 8px;
+    padding: 14px;
+}
+
+.workspace-content .alert.error {
+    background: #fae7e7;
+    color: var(--danger);
+    border: 1px solid #efd0d0;
+    border-radius: 8px;
+    padding: 14px;
+}
+
+.workspace-content .delete-link {
+    color: var(--danger);
+}
+
+/* ==========================================
+   ACCESSIBILITY
+   ========================================== */
+
+.workspace a:focus-visible,
+.workspace button:focus-visible,
+.workspace input:focus-visible,
+.workspace select:focus-visible,
+.workspace textarea:focus-visible {
+    outline: 2px solid #8c9e7f;
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   TABLET RESPONSIVE LAYOUT
+   ========================================== */
+
+@media (max-width: 1100px) {
+
+    .workspace-sidebar {
+        width: 230px;
+        flex-basis: 230px;
+    }
+
+    .workspace-content,
+    .workspace-top {
+        padding: 26px;
+    }
+
+    .metric-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sao-overview-grid,
+    .request-details-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE LAYOUT
+   ========================================== */
+
+@media (max-width: 650px) {
+
+    .workspace {
+        display: block;
+    }
+
+    .workspace-sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 18px;
+    }
+
+    .workspace-brand {
+        margin-bottom: 20px;
+    }
+
+    .workspace-sidebar nav {
+        gap: 4px;
+    }
+
+    .workspace-account {
+        margin-top: 18px;
+    }
+
+    .workspace-content,
+    .workspace-top,
+    .workspace-footer {
+        padding: 18px;
+    }
+
+    .workspace-content h1 {
+        font-size: 26px;
+    }
+
+    .metric-grid {
+        gap: 12px;
+    }
+
+    .metric {
+        min-height: 100px;
+        padding: 16px;
+    }
+
+    .metric strong {
+        font-size: 25px;
+    }
+
+    .workspace-content .panel,
+    .workspace-content .content-card,
+    .workspace-content .form-card {
+        padding: 17px;
+    }
+
+    .user-page-heading,
+    .report-heading,
+    .workspace-content .page-header {
+        flex-wrap: wrap;
+    }
+
+    .search-form,
+    .student-filter,
+    .user-search,
+    .filter-form {
+        flex-wrap: wrap;
+    }
+
+    .search-form input,
+    .student-filter input,
+    .user-search input,
+    .filter-form input,
+    .student-filter select {
+        flex-basis: 100%;
+        width: 100%;
+    }
+
+    .distribution-row {
+        grid-template-columns: 70px minmax(0, 1fr) 38px;
+        font-size: 11px;
+        gap: 8px;
+    }
+
+    .user-form-grid,
+    .detail-grid,
+    .report-filter-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================
+   PRINT REPORTS
+   ========================================== */
+
+@media print {
+
+    .workspace-sidebar,
+    .workspace-top,
+    .workspace-footer,
+    .report-actions,
+    .report-filter-panel,
+    .report-heading {
+        display: none !important;
+    }
+
+    .workspace,
+    .workspace-main {
+        display: block;
+        background: white;
+        min-height: auto;
+    }
+
+    .workspace-content {
+        padding: 0;
+        margin: 0;
+        max-width: none;
+    }
+
+    .metric-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .workspace-content .table-responsive {
+        overflow: visible;
+    }
+
+    .workspace-content table {
+        min-width: 0;
+    }
+
+    .workspace-content table td,
+    .workspace-content table th {
+        padding: 8px;
+        font-size: 10px;
+    }
+
+    .print-heading {
+        display: block;
+    }
+
+    tr {
+        break-inside: avoid;
+    }
+}
+/* Unified System Typography */
+
+body,
+button,
+input,
+select,
+textarea {
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+.workspace-content h1,
+.workspace-content h2,
+.workspace-content h3 {
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    letter-spacing: -0.025em;
+}
+
+.workspace-content h1 {
+    font-weight: 700;
+}
+
+.workspace-content h2 {
+    font-weight: 600;
+}
+
+.workspace-sidebar nav a {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.workspace-content table th {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.workspace-content table td {
+    font-size: 13px;
+}
+
+.metric strong {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,46 @@
+
+@model CampusEventRequest.ViewModels.UserManagementViewModel
+
+@{
+    ViewData["Title"] = "Add User";
+}
+
+<div class="page-intro">
+
+    <span class="eyebrow">USER MANAGEMENT</span>
+
+    <h1>Add New User</h1>
+
+    <p>Create an authorized account for the system.</p>
+
+</div>
+
+<section class="panel user-form-card">
+
+    <h2>Account Information</h2>
+
+    <form asp-action="Create" method="post">
+
+        <partial name="_UserForm" model="Model" />
+
+        <div class="user-form-actions">
+
+            <a asp-action="Index"
+               class="user-btn secondary-btn">
+                Cancel
+            </a>
+
+            <button type="submit"
+                    class="user-btn primary-btn">
+                Create Account
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

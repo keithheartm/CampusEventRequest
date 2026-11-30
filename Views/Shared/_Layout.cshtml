@@ -1,0 +1,302 @@
+﻿@using Microsoft.EntityFrameworkCore
+@inject CampusEventRequest.Data.ApplicationDbContext SystemDb
+
+@{
+    var admin = User.IsInRole("Administrator");
+    var sao = User.IsInRole("SAOPersonnel");
+    var student = User.IsInRole("Student");
+
+    var dashboard = admin ? "Admin" :
+                    sao ? "SAO" : "Student";
+
+    var role = admin ? "Administrator" :
+               sao ? "SAO Personnel" :
+               student ? "Student" : "Guest";
+
+    var controller = ViewContext.RouteData
+        .Values["controller"]?.ToString();
+
+    var action = ViewContext.RouteData
+        .Values["action"]?.ToString();
+
+    var systemSettings = await SystemDb.SystemSettings
+    .AsNoTracking()
+    .FirstOrDefaultAsync(s => s.SystemSettingId == 1);
+
+    var systemName = systemSettings?.SystemName
+        ?? "Campus Event Request";
+
+    var institutionName = systemSettings?.InstitutionName
+        ?? "Divine Word College of Calapan, Inc.";
+        
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1" />
+
+    <title>@ViewData["Title"] | @systemName</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    @await RenderSectionAsync("Styles", required: false)
+
+    <link rel="stylesheet"
+        href="~/css/workspace.css"
+        asp-append-version="true" />
+
+    <link rel="stylesheet"
+      href="~/css/final-theme.css"
+      asp-append-version="true" />
+
+    <link rel="stylesheet"
+        href="~/css/notifications.css"
+        asp-append-version="true" />
+
+</head>
+
+<body>
+
+    <div class="workspace">
+
+        @if (admin || sao || student)
+        {
+            <aside class="workspace-sidebar">
+
+                <!-- System Branding -->
+
+                <div class="workspace-brand">
+
+                    <span class="brand-mark">D</span>
+
+                    <div>
+
+                        <strong>DWCC</strong>
+
+                        <small>@systemName</small>
+
+                    </div>
+
+                </div>
+
+                <p class="menu-label">MAIN MENU</p>
+
+
+                <nav aria-label="Main navigation">
+
+                    <a class="@(controller == dashboard && action == "Dashboard" ? "selected" : "")"
+                    asp-controller="@dashboard"
+                    asp-action="Dashboard">
+
+                        <span class="menu-icon">▦</span>
+                        Dashboard
+
+                    </a>
+
+                    @if (admin || sao)
+                    {
+                        <a class="@(controller == "EventRequests" ? "selected" : "")"
+                        asp-controller="EventRequests"
+                        asp-action="Index">
+
+                            <span class="menu-icon">◷</span>
+                            Event Requests
+
+                        </a>
+                    }
+
+                    @if (admin)
+                    {
+                        <a class="@(controller == "Users" ? "selected" : "")"
+                        asp-controller="Users"
+                        asp-action="Index">
+
+                            <span class="menu-icon">♙</span>
+                            User Management
+
+                        </a>
+
+                        <a class="@(controller == "EventCategories" ? "selected" : "")"
+                        asp-controller="EventCategories"
+                        asp-action="Index">
+
+                            <span class="menu-icon">▤</span>
+                            Event Categories
+
+                        </a>
+
+                        <a class="@(controller == "Venues" ? "selected" : "")"
+                        asp-controller="Venues"
+                        asp-action="Index">
+
+                            <span class="menu-icon">⌂</span>
+                            Venues
+
+                        </a>
+                    }
+
+                    @if (student && !admin && !sao)
+                    {
+                        <a class="@(controller == "Student" && action == "Create" ? "selected" : "")"
+                        asp-controller="Student"
+                        asp-action="Create">
+
+                            <span class="menu-icon">＋</span>
+                            Submit Request
+
+                        </a>
+
+                        <a class="@(controller == "Student" &&
+                                    (action == "MyRequests" ||
+                                    action == "Details" ||
+                                    action == "Edit")
+                                    ? "selected" : "")"
+                        asp-controller="Student"
+                        asp-action="MyRequests">
+
+                            <span class="menu-icon">▤</span>
+                            My Requests
+
+                        </a>
+                    }
+
+                    @if (admin || sao)
+                    {
+                        <p class="menu-label management-label">
+                            MANAGEMENT
+                        </p>
+
+                        <a class="@(controller == "Reports" ? "selected" : "")"
+                        asp-controller="Reports"
+                        asp-action="Index">
+
+                            <span class="menu-icon">▥</span>
+                            Reports
+
+                        </a>
+                    }
+
+                    @if (admin)
+                    {
+                        <a class="@(controller == "Settings" ? "selected" : "")"
+                        asp-controller="Settings"
+                        asp-action="Index">
+
+                            <span class="menu-icon">⚙</span>
+                            Settings
+
+                        </a>
+                    }
+
+                    @if ((student || sao) && !admin)
+                    {
+                        <a class="@(controller == "Notifications" ? "selected" : "")"
+                        asp-controller="Notifications"
+                        asp-action="Index">
+
+                            <span class="menu-icon">
+
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                    width="18"
+                                    height="18"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.7">
+
+                                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+
+                                    <path d="M10 21h4" />
+
+                                </svg>
+
+                            </span>
+
+                            <span>Notifications</span>
+
+                            @await Component.InvokeAsync("UnreadNotifications")
+
+                        </a>
+                    }
+
+                </nav>
+
+
+                <!-- Account Information -->
+
+                <div class="workspace-account">
+
+                    <strong>@role</strong>
+
+                    <small>@User.Identity?.Name</small>
+
+                    <form asp-controller="Account"
+                          asp-action="Logout"
+                          method="post">
+
+                        <button type="submit">
+
+                            Sign out
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </aside>
+        }
+
+        <!-- MAIN WORKSPACE -->
+
+        <main class="workspace-main">
+
+            <header class="workspace-top">
+
+                <span>
+
+                    Workspace / @ViewData["Title"]
+
+                </span>
+
+                <span>@role</span>
+
+            </header>
+
+            <div class="workspace-content">
+
+                @RenderBody()
+
+            </div>
+
+            <footer class="workspace-footer">
+
+                @institutionName · @systemName
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- JavaScript Libraries -->
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>

@@ -1,0 +1,183 @@
+
+@model CampusEventRequest.Models.SystemSetting
+
+@{
+    ViewData["Title"] = "Settings";
+}
+
+<div class="page-intro">
+
+    <span class="eyebrow">SYSTEM ADMINISTRATION</span>
+
+    <h1>Settings</h1>
+
+    <p>Manage system information and configurations.</p>
+
+</div>
+
+<partial name="_SettingsNavigation" />
+
+<section class="panel settings-card">
+
+    <form asp-action="Index" method="post">
+
+        <div asp-validation-summary="All"
+             class="validation-error">
+        </div>
+
+        <h2>Institution Information</h2>
+
+        <p class="user-muted">
+            Configure the institution and system information.
+        </p>
+
+        <div class="user-field">
+
+            <label asp-for="InstitutionName"></label>
+
+            <input asp-for="InstitutionName"
+                   class="user-input" />
+
+            <span asp-validation-for="InstitutionName"
+                  class="validation-error"></span>
+
+        </div>
+
+        <div class="user-field">
+
+            <label asp-for="OfficeName"></label>
+
+            <input asp-for="OfficeName"
+                   class="user-input" />
+
+            <span asp-validation-for="OfficeName"
+                  class="validation-error"></span>
+
+        </div>
+
+        <div class="user-field">
+
+            <label asp-for="SystemName"></label>
+
+            <input asp-for="SystemName"
+                   class="user-input" />
+
+            <span asp-validation-for="SystemName"
+                  class="validation-error"></span>
+
+        </div>
+
+        <div class="form-separator"></div>
+
+        <h2>Request Configuration</h2>
+
+        <div class="settings-toggle-row">
+
+            <div>
+
+                <strong>Accept Event Requests</strong>
+
+                <p class="user-muted">
+
+                    Allow students to submit new applications.
+
+                </p>
+
+            </div>
+
+            <label class="settings-switch">
+
+                <input asp-for="AcceptEventRequests"
+                       type="checkbox"
+                       aria-label="Accept event requests" />
+
+                <span class="settings-slider"></span>
+
+            </label>
+
+        </div>
+
+        <div class="user-field">
+
+            <label asp-for="SubmissionNotice"></label>
+
+            <textarea asp-for="SubmissionNotice"
+                      class="user-input"
+                      rows="4"
+                      placeholder="Enter an announcement or reason for temporarily closing submissions..."></textarea>
+
+            <span asp-validation-for="SubmissionNotice"
+                  class="validation-error"></span>
+
+        </div>
+
+        @if (Model.UpdatedAt.HasValue)
+        {
+            <small class="user-muted">
+
+                Last updated:
+                @Model.UpdatedAt.Value.ToString("MMM dd, yyyy - hh:mm tt")
+
+            </small>
+        }
+
+        <div class="user-form-actions">
+
+            <button type="submit"
+                    class="user-btn primary-btn">
+
+                Save Changes
+
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+<section class="panel settings-card">
+
+    <h2>System Information</h2>
+
+    <div class="detail-grid">
+
+        <div class="detail-item">
+
+            <span>Application</span>
+
+            <strong>Campus Event Request</strong>
+
+        </div>
+
+        <div class="detail-item">
+
+            <span>Framework</span>
+
+            <strong>ASP.NET Core MVC</strong>
+
+        </div>
+
+        <div class="detail-item">
+
+            <span>Database</span>
+
+            <strong>MySQL</strong>
+
+        </div>
+
+        <div class="detail-item">
+
+            <span>Authentication</span>
+
+            <strong>ASP.NET Core Identity</strong>
+
+        </div>
+
+    </div>
+
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

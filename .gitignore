@@ -1,0 +1,58 @@
+
+# Build outputs
+bin/
+obj/
+publish/
+
+# Visual Studio and VS Code
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Private configuration
+appsettings.Development.json
+appsettings.Production.json
+appsettings.Local.json
+secrets.json
+.env
+.env.*
+*.pfx
+*.key
+
+# Database files and backups
+*.db
+*.sqlite
+*.sqlite3
+*.bak
+*.sql
+
+# Private uploaded documents
+wwwroot/uploads/
+Uploads/
+
+# Temporary files and backups
+LayoutBackup-*/
+*.log
+*.tmp
+*.zip
+
+# Operating system files
+Thumbs.db
+.DS_Store
+
+# View and layout backups
+ViewBackup-*/
+LayoutBackup-*/
+
+# Build files
+bin/
+obj/
+
+# Private configuration
+secrets.json
+appsettings.Development.json
+appsettings.Local.json

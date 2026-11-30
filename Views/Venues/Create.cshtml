@@ -1,0 +1,86 @@
+﻿
+@model CampusEventRequest.Models.Venue
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Add Venue";
+}
+
+
+@section Styles {
+<link rel="stylesheet" href="~/css/venues.css" asp-append-version="true" />
+}
+
+
+    <div class="form-container">
+
+        <a asp-action="Index" class="back-link">
+            â† Back to Venues
+        </a>
+
+        <section class="form-card">
+
+            <p class="eyebrow">VENUE MANAGEMENT</p>
+            <h1>Add New Venue</h1>
+
+            <p class="subtitle">
+                Register a campus facility for event requests.
+            </p>
+
+            <form asp-action="Create" method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly"
+                     class="validation-summary"></div>
+
+                <div class="form-group">
+                    <label asp-for="VenueName">Venue Name</label>
+
+                    <input asp-for="VenueName"
+                           placeholder="e.g. Auditorium, Conference Room" />
+
+                    <span asp-validation-for="VenueName"
+                          class="validation-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Description">Description</label>
+
+                    <textarea asp-for="Description"
+                              rows="4"
+                              placeholder="Describe the venue..."></textarea>
+
+                    <span asp-validation-for="Description"
+                          class="validation-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Capacity">
+                        Maximum Capacity
+                    </label>
+
+                    <input asp-for="Capacity"
+                           type="number"
+                           min="1"
+                           placeholder="Enter maximum number of attendees" />
+
+                    <span asp-validation-for="Capacity"
+                          class="validation-error"></span>
+                </div>
+
+                <div class="form-actions">
+                    <a asp-action="Index" class="btn btn-light">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        Save Venue
+                    </button>
+                </div>
+
+            </form>
+        </section>
+    </div>
+
+

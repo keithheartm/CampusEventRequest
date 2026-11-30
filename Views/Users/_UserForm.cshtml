@@ -1,0 +1,114 @@
+
+@model CampusEventRequest.ViewModels.UserManagementViewModel
+
+<div asp-validation-summary="ModelOnly"
+     class="validation-error">
+</div>
+
+<input asp-for="Id" type="hidden" />
+
+<div class="user-form-grid">
+
+    <div class="user-field">
+        <label asp-for="FirstName"></label>
+
+        <input asp-for="FirstName"
+               class="user-input"
+               placeholder="Enter first name" />
+
+        <span asp-validation-for="FirstName"
+              class="validation-error"></span>
+    </div>
+
+    <div class="user-field">
+        <label asp-for="LastName"></label>
+
+        <input asp-for="LastName"
+               class="user-input"
+               placeholder="Enter last name" />
+
+        <span asp-validation-for="LastName"
+              class="validation-error"></span>
+    </div>
+
+</div>
+
+<div class="user-field">
+
+    <label asp-for="Email">Email Address</label>
+
+    <input asp-for="Email"
+           class="user-input"
+           placeholder="Enter email address" />
+
+    <span asp-validation-for="Email"
+          class="validation-error"></span>
+
+</div>
+
+<div class="user-field">
+
+    <label asp-for="Role">Account Role</label>
+
+    <select asp-for="Role" class="user-input">
+
+        <option value="Student">
+            Student / Organization Representative
+        </option>
+
+        <option value="SAOPersonnel">
+            SAO Personnel
+        </option>
+
+    </select>
+
+    <span asp-validation-for="Role"
+          class="validation-error"></span>
+
+</div>
+
+<div class="form-separator"></div>
+
+<h3 class="form-section-title">Account Security</h3>
+
+@if (!string.IsNullOrEmpty(Model.Id))
+{
+    <p class="user-muted">
+        Leave the password fields blank to keep the current password.
+    </p>
+}
+
+<div class="user-field">
+
+    <label asp-for="Password"></label>
+
+    <input asp-for="Password"
+           type="password"
+           autocomplete="new-password"
+           class="user-input"
+           placeholder="Enter password" />
+
+    <span asp-validation-for="Password"
+          class="validation-error"></span>
+
+    <small class="user-muted">
+        At least 8 characters, with uppercase,
+        lowercase and a number.
+    </small>
+
+</div>
+
+<div class="user-field">
+
+    <label asp-for="ConfirmPassword"></label>
+
+    <input asp-for="ConfirmPassword"
+           type="password"
+           autocomplete="new-password"
+           class="user-input"
+           placeholder="Confirm password" />
+
+    <span asp-validation-for="ConfirmPassword"
+          class="validation-error"></span>
+
+</div>

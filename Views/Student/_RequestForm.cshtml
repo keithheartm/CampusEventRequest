@@ -1,0 +1,232 @@
+
+@model CampusEventRequest.ViewModels.StudentRequestViewModel
+
+<div asp-validation-summary="ModelOnly"
+     class="validation-error">
+</div>
+
+<input asp-for="EventRequestId" type="hidden" />
+
+<!-- Applicant Information -->
+
+<h3 class="form-section-title">
+    Applicant Information
+</h3>
+
+<div class="user-form-grid">
+
+    <div class="user-field">
+
+        <label asp-for="OrganizationName"></label>
+
+        <input asp-for="OrganizationName"
+               class="user-input"
+               placeholder="Enter organization name" />
+
+        <span asp-validation-for="OrganizationName"
+              class="validation-error"></span>
+
+    </div>
+
+    <div class="user-field">
+
+        <label asp-for="ContactNumber"></label>
+
+        <input asp-for="ContactNumber"
+               type="tel"
+               class="user-input"
+               placeholder="09XXXXXXXXX" />
+
+        <span asp-validation-for="ContactNumber"
+              class="validation-error"></span>
+
+    </div>
+
+</div>
+
+<div class="form-separator"></div>
+
+<!-- Event Information -->
+
+<h3 class="form-section-title">
+    Event Information
+</h3>
+
+<div class="user-field">
+
+    <label asp-for="EventTitle"></label>
+
+    <input asp-for="EventTitle"
+           class="user-input"
+           placeholder="Enter event title" />
+
+    <span asp-validation-for="EventTitle"
+          class="validation-error"></span>
+
+</div>
+
+<div class="user-field">
+
+    <label asp-for="Description"></label>
+
+    <textarea asp-for="Description"
+              class="user-input"
+              rows="5"
+              placeholder="Describe the purpose of your event..."></textarea>
+
+    <span asp-validation-for="Description"
+          class="validation-error"></span>
+
+</div>
+
+<div class="user-form-grid">
+
+    <div class="user-field">
+
+        <label asp-for="EventCategoryId"></label>
+
+        <select asp-for="EventCategoryId"
+                asp-items="ViewBag.Categories"
+                class="user-input">
+
+            <option value="0">Select category</option>
+
+        </select>
+
+        <span asp-validation-for="EventCategoryId"
+              class="validation-error"></span>
+
+    </div>
+
+    <div class="user-field">
+
+        <label asp-for="ExpectedAttendees"></label>
+
+        <input asp-for="ExpectedAttendees"
+               type="number"
+               min="1"
+               class="user-input" />
+
+        <span asp-validation-for="ExpectedAttendees"
+              class="validation-error"></span>
+
+    </div>
+
+</div>
+
+<div class="form-separator"></div>
+
+<!-- Schedule and Venue -->
+
+<h3 class="form-section-title">
+    Schedule and Venue
+</h3>
+
+<div class="user-field">
+
+    <label asp-for="VenueId"></label>
+
+    <select asp-for="VenueId"
+            asp-items="ViewBag.Venues"
+            class="user-input">
+
+        <option value="0">Select venue</option>
+
+    </select>
+
+    <span asp-validation-for="VenueId"
+          class="validation-error"></span>
+
+</div>
+
+<div class="user-form-grid">
+
+    <div class="user-field">
+
+        <label asp-for="EventStart"></label>
+
+        <input asp-for="EventStart"
+               type="datetime-local"
+               class="user-input" />
+
+        <span asp-validation-for="EventStart"
+              class="validation-error"></span>
+
+    </div>
+
+    <div class="user-field">
+
+        <label asp-for="EventEnd"></label>
+
+        <input asp-for="EventEnd"
+               type="datetime-local"
+               class="user-input" />
+
+        <span asp-validation-for="EventEnd"
+              class="validation-error"></span>
+
+    </div>
+
+</div>
+
+<div class="user-field">
+
+    <label asp-for="SpecialRequirements"></label>
+
+    <textarea asp-for="SpecialRequirements"
+              rows="3"
+              class="user-input"
+              placeholder="Equipment or other requirements (optional)"></textarea>
+
+    <span asp-validation-for="SpecialRequirements"
+          class="validation-error"></span>
+
+</div>
+
+<div class="form-separator"></div>
+
+<!-- Supporting Documents -->
+
+<h3 class="form-section-title">
+    Supporting Documents
+</h3>
+
+<div class="document-upload">
+
+    <span class="upload-icon">⇧</span>
+
+    <h4>Upload Supporting Documents</h4>
+
+    <p>
+        Attach your event proposal, request letter,
+        or other supporting requirements.
+    </p>
+
+    <input asp-for="Documents"
+           type="file"
+           accept=".pdf,application/pdf"
+           multiple
+           class="document-input"
+           aria-label="Supporting documents" />
+
+    <small>
+        PDF only. Maximum of 3 documents.
+        Maximum 5 MB per file.
+    </small>
+
+    @if (Model.EventRequestId == 0)
+    {
+        <small>At least one document is required.</small>
+    }
+    else
+    {
+        <small>
+            Existing documents will be retained.
+            Upload additional files only if needed.
+        </small>
+    }
+
+    <span asp-validation-for="Documents"
+          class="validation-error"></span>
+
+</div>

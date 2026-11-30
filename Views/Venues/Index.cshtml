@@ -1,0 +1,170 @@
+﻿
+@model List<CampusEventRequest.Models.Venue>
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Venue Management";
+}
+
+
+@section Styles {
+<link rel="stylesheet" href="~/css/venues.css" asp-append-version="true" />
+}
+
+    <div class="page-container">
+
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">ADMINISTRATION</p>
+                <h1>Venue Management</h1>
+                <p class="subtitle">
+                    Manage campus facilities and their availability.
+                </p>
+            </div>
+
+            <a asp-action="Create" class="btn btn-primary">
+                + Add Venue
+            </a>
+        </header>
+
+        <nav class="breadcrumb">
+            <a asp-controller="Admin" asp-action="Dashboard">
+                Dashboard
+            </a>
+            <span>/</span>
+            <span>Venues</span>
+        </nav>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert success">
+                @TempData["Success"]
+            </div>
+        }
+
+        <section class="content-card">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Campus Venues</h2>
+                    <p>View and manage registered event locations.</p>
+                </div>
+
+                <span class="count">
+                    @Model.Count venues
+                </span>
+            </div>
+
+            <form asp-action="Index" method="get" class="search-form">
+                <input type="text"
+                       name="searchTerm"
+                       value="@ViewBag.SearchTerm"
+                       placeholder="Search venue name or description..." />
+
+                <button type="submit" class="btn btn-primary">
+                    Search
+                </button>
+
+                <a asp-action="Index" class="btn btn-light">
+                    Clear
+                </a>
+            </form>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Venue Name</th>
+                            <th>Description</th>
+                            <th>Capacity</th>
+                            <th>Availability</th>
+                            <th class="actions-heading">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (Model.Count > 0)
+                        {
+                            foreach (var venue in Model)
+                            {
+                                <tr>
+                                    <td class="venue-name">
+                                        @venue.VenueName
+                                    </td>
+
+                                    <td>
+                                        @(string.IsNullOrWhiteSpace(venue.Description)
+                                            ? "No description"
+                                            : venue.Description)
+                                    </td>
+
+                                    <td>
+                                        @venue.Capacity people
+                                    </td>
+
+                                    <td>
+                                        @if (venue.IsAvailable)
+                                        {
+                                            <span class="status available">
+                                                Available
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="status unavailable">
+                                                Unavailable
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        <div class="action-group">
+
+                                            <a asp-action="Edit"
+                                               asp-route-id="@venue.VenueId"
+                                               class="action-link">
+                                                Edit
+                                            </a>
+
+                                            <form asp-action="ToggleAvailability"
+                                                  asp-route-id="@venue.VenueId"
+                                                  method="post">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <button type="submit"
+                                                        class="action-link toggle">
+                                                    @(venue.IsAvailable
+                                                        ? "Disable"
+                                                        : "Enable")
+                                                </button>
+                                            </form>
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="5" class="empty-state">
+                                    <strong>No venues found.</strong>
+                                    <p>Add a venue or try another search.</p>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <a asp-controller="Admin"
+           asp-action="Dashboard"
+           class="back-link">
+            â† Back to Dashboard
+        </a>
+
+    </div>
+

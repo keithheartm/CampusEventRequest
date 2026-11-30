@@ -1,0 +1,110 @@
+
+@model CampusEventRequest.ViewModels.AdministratorProfileViewModel
+
+@{
+    ViewData["Title"] = "Account Profile";
+}
+
+<div class="page-intro">
+
+    <span class="eyebrow">SYSTEM ADMINISTRATION</span>
+
+    <h1>Account Profile</h1>
+
+    <p>Manage your administrator account information.</p>
+
+</div>
+
+<partial name="_SettingsNavigation" />
+
+<section class="panel settings-card">
+
+    <div class="settings-profile">
+
+        <div class="settings-avatar">
+
+            @Model.FirstName.FirstOrDefault()@Model.LastName.FirstOrDefault()
+
+        </div>
+
+        <div>
+
+            <h2>@Model.FirstName @Model.LastName</h2>
+
+            <span class="role-tag administrator">
+
+                Administrator
+
+            </span>
+
+        </div>
+
+    </div>
+
+    <form asp-action="Profile" method="post">
+
+        <div asp-validation-summary="ModelOnly"
+             class="validation-error"></div>
+
+        <div class="user-form-grid">
+
+            <div class="user-field">
+
+                <label asp-for="FirstName"></label>
+
+                <input asp-for="FirstName"
+                       class="user-input" />
+
+                <span asp-validation-for="FirstName"
+                      class="validation-error"></span>
+
+            </div>
+
+            <div class="user-field">
+
+                <label asp-for="LastName"></label>
+
+                <input asp-for="LastName"
+                       class="user-input" />
+
+                <span asp-validation-for="LastName"
+                      class="validation-error"></span>
+
+            </div>
+
+        </div>
+
+        <div class="user-field">
+
+            <label asp-for="Email"></label>
+
+            <input asp-for="Email"
+                   class="user-input"
+                   readonly />
+
+            <small class="user-muted">
+
+                Your registered login email is protected.
+
+            </small>
+
+        </div>
+
+        <div class="user-form-actions">
+
+            <button type="submit"
+                    class="user-btn primary-btn">
+
+                Save Profile
+
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

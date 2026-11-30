@@ -1,0 +1,291 @@
+@using Microsoft.EntityFrameworkCore
+@inject CampusEventRequest.Data.ApplicationDbContext SystemDb
+@model IEnumerable<CampusEventRequest.Models.EventRequest>
+
+@{
+    ViewData["Title"] = "Reports";
+
+    var total = Model.Count();
+
+    var pending = Model.Count(r => r.Status == "Pending");
+
+    var approved = Model.Count(r => r.Status == "Approved");
+
+    var rejected = Model.Count(r => r.Status == "Rejected");
+
+    var settings = await SystemDb.SystemSettings
+    .AsNoTracking()
+    .FirstOrDefaultAsync(s => s.SystemSettingId == 1);
+}
+
+<div class="page-intro report-heading">
+
+    <div>
+        <span class="eyebrow">REPORT MANAGEMENT</span>
+
+        <h1>Reports</h1>
+
+        <p>Generate and monitor campus event request records.</p>
+    </div>
+
+    <div class="report-actions">
+
+        <a asp-action="Export"
+           asp-route-status="@ViewBag.Status"
+           asp-route-from="@ViewBag.From"
+           asp-route-to="@ViewBag.To"
+           class="user-btn secondary-btn">
+
+            Export CSV
+
+        </a>
+
+        <button type="button"
+                onclick="window.print()"
+                class="user-btn primary-btn">
+
+            Print Report
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- Printed report heading -->
+
+<div class="print-heading">
+
+        <h2>
+            @(settings?.InstitutionName ??
+                "Divine Word College of Calapan, Inc.")
+        </h2>
+
+        <p>
+            @(settings?.OfficeName ??
+                "Student Affairs Office")
+        </p>
+
+    <h3>Campus Event Request Report</h3>
+
+    <p>Generated: @DateTime.Now.ToString("MMMM dd, yyyy")</p>
+
+    <p>
+        Status: @(ViewBag.Status ?? "All")
+        | From: @(ViewBag.From ?? "All dates")
+        | To: @(ViewBag.To ?? "All dates")
+    </p>
+
+</div>
+
+<!-- Report summary -->
+
+<div class="metric-grid">
+
+    <div class="metric">
+        <span>Total Requests</span>
+        <strong>@total</strong>
+    </div>
+
+    <div class="metric">
+        <span>Pending Requests</span>
+        <strong class="pending">@pending</strong>
+    </div>
+
+    <div class="metric">
+        <span>Approved Requests</span>
+        <strong class="approved">@approved</strong>
+    </div>
+
+    <div class="metric">
+        <span>Rejected Requests</span>
+        <strong class="rejected">@rejected</strong>
+    </div>
+
+</div>
+
+<!-- Report filters -->
+
+<section class="panel report-filter-panel">
+
+    <h2>Report Filters</h2>
+
+    <div asp-validation-summary="All"
+         class="validation-error"></div>
+
+    <form asp-action="Index"
+          method="get"
+          class="report-filter-grid">
+
+        <div class="user-field">
+
+            <label>Request Status</label>
+
+            <select name="status" class="user-input">
+
+                @foreach (var status in new[]
+                {
+                    "All", "Pending", "Approved", "Rejected"
+                })
+                {
+                    <option value="@status"
+                            selected="@(ViewBag.Status == status)">
+
+                        @(status == "All" ? "All Statuses" : status)
+
+                    </option>
+                }
+
+            </select>
+
+        </div>
+
+        <div class="user-field">
+
+            <label>Submission Date From</label>
+
+            <input type="date"
+                   name="from"
+                   value="@ViewBag.From"
+                   class="user-input" />
+
+        </div>
+
+        <div class="user-field">
+
+            <label>Submission Date To</label>
+
+            <input type="date"
+                   name="to"
+                   value="@ViewBag.To"
+                   class="user-input" />
+
+        </div>
+
+        <div class="report-filter-buttons">
+
+            <button type="submit"
+                    class="user-btn primary-btn">
+
+                Generate Report
+
+            </button>
+
+            <a asp-action="Index"
+               class="user-btn secondary-btn">
+
+                Reset
+
+            </a>
+
+        </div>
+
+    </form>
+
+</section>
+
+<!-- Report table -->
+
+<section class="panel">
+
+    <div class="panel-heading">
+
+        <div>
+
+            <h2>Event Request Report</h2>
+
+            <p class="user-muted">
+                Summary of matching event applications.
+            </p>
+
+        </div>
+
+        <span class="user-count">
+            @total records
+        </span>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="user-table report-table">
+
+            <thead>
+
+                <tr>
+                    <th>Event Title</th>
+                    <th>Applicant</th>
+                    <th>Category</th>
+                    <th>Venue</th>
+                    <th>Event Date</th>
+                    <th>Submitted</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var request in Model)
+                {
+                    <tr>
+
+                        <td>
+                            <strong>@request.EventTitle</strong>
+                        </td>
+
+                        <td>
+                            @request.User?.FirstName
+                            @request.User?.LastName
+                        </td>
+
+                        <td>
+                            @request.EventCategory?.CategoryName
+                        </td>
+
+                        <td>
+                            @request.Venue?.VenueName
+                        </td>
+
+                        <td>
+                            @request.EventStart.ToString("MMM dd, yyyy")
+                        </td>
+
+                        <td>
+                            @request.SubmittedAt.ToString("MMM dd, yyyy")
+                        </td>
+
+                        <td>
+
+                            <span class="status-pill @request.Status.ToLowerInvariant()">
+
+                                @request.Status
+
+                            </span>
+
+                        </td>
+
+                    </tr>
+                }
+
+                @if (!Model.Any())
+                {
+                    <tr>
+
+                        <td colspan="7"
+                            class="empty-users">
+
+                            No event requests found for this report.
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>

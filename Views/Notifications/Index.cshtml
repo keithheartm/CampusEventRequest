@@ -1,0 +1,238 @@
+
+@model IEnumerable<CampusEventRequest.Models.Notification>
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Notifications";
+
+    var unreadCount = (int)(ViewBag.UnreadCount ?? 0);
+    var filter = ViewBag.Filter as string ?? "All";
+}
+
+<div class="page-intro user-page-heading">
+    <div>
+        <span class="eyebrow">ACTIVITY CENTER</span>
+        <h1>Notifications</h1>
+        <p>Stay informed about your campus event request updates.</p>
+    </div>
+
+
+        @if (unreadCount > 0)
+        {
+            <form asp-controller="Notifications"
+                asp-action="MarkAllAsRead"
+                method="post">
+
+                <button type="submit"
+                        class="notification-mark-all">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                        width="17"
+                        height="17"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true">
+
+                        <path d="m18 6-7 7-3-3" />
+                        <path d="m22 10-11 11-5-5" />
+                        <path d="m2 12 3 3" />
+
+                    </svg>
+
+                    Mark All as Read
+
+                </button>
+
+            </form>
+        }
+
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="user-alert success-alert">
+        @TempData["Success"]
+    </div>
+}
+
+<section class="panel notification-panel">
+
+    <div class="panel-heading">
+        <div>
+            <h2>Activity Updates</h2>
+            <p class="user-muted">
+                Your latest system notifications.
+            </p>
+        </div>
+
+        <span class="user-count">
+            @unreadCount unread
+        </span>
+    </div>
+
+    <div class="notification-tabs">
+
+        <a asp-action="Index"
+           asp-route-filter="All"
+           class="@(filter == "All" ? "active" : "")">
+            All
+        </a>
+
+        <a asp-action="Index"
+           asp-route-filter="Unread"
+           class="@(filter == "Unread" ? "active" : "")">
+            Unread
+        </a>
+
+        <a asp-action="Index"
+           asp-route-filter="Read"
+           class="@(filter == "Read" ? "active" : "")">
+            Read
+        </a>
+
+    </div>
+
+    @foreach (var notification in Model)
+    {
+        var type = notification.Type ?? "Information";
+
+        var symbol = type == "Approved" ? "✓" :
+                     type == "Rejected" ? "×" :
+                     type == "Pending" ? "◷" : "i";
+
+        <article class="notification-item @(!notification.IsRead ? "unread" : "")">
+
+            <div class="notification-icon @type.ToLowerInvariant()">
+                @symbol
+            </div>
+
+            <div class="notification-content">
+
+                <div class="notification-title">
+
+                    <strong>@notification.Title</strong>
+
+                    @if (!notification.IsRead)
+                    {
+                        <span class="notification-dot"></span>
+                    }
+
+                </div>
+
+                <p>@notification.Message</p>
+
+                <small>
+                    @notification.CreatedAt.ToString("MMM dd, yyyy · hh:mm tt")
+                </small>
+
+
+                <div class="notification-actions">
+
+                    <!-- View Request -->
+
+                    <form asp-controller="Notifications"
+                        asp-action="Open"
+                        asp-route-id="@notification.NotificationId"
+                        method="post">
+
+                        <button type="submit"
+                                class="notification-link">
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true">
+
+                                <path d="M14 3h7v7" />
+                                <path d="M10 14 21 3" />
+                                <path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" />
+
+                            </svg>
+
+                            View Request
+
+                        </button>
+
+                    </form>
+
+                    <!-- Mark as Read -->
+
+                    @if (!notification.IsRead)
+                    {
+                        <form asp-controller="Notifications"
+                            asp-action="MarkAsRead"
+                            asp-route-id="@notification.NotificationId"
+                            method="post">
+
+                            <button type="submit"
+                                    class="notification-link muted-link">
+
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                    width="16"
+                                    height="16"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true">
+
+                                    <path d="m5 12 4 4L19 6" />
+
+                                </svg>
+
+                                Mark as Read
+
+                            </button>
+
+                        </form>
+                    }
+
+                </div>
+
+
+        </article>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="request-empty">
+
+            <div class="notification-empty-icon">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="36"
+                     height="36"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+                    <path d="M10 21h4" />
+
+                </svg>
+
+            </div>
+
+            <h3>No notifications</h3>
+
+            <p>Your event request updates will appear here.</p>
+
+        </div>
+    }
+
+</section>

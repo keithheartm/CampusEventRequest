@@ -1,0 +1,72 @@
+﻿
+@model CampusEventRequest.Models.EventCategory
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Edit Event Category";
+}
+
+
+@section Styles {
+<link rel="stylesheet" href="~/css/event-categories.css" asp-append-version="true" />
+}
+
+    <div class="form-container">
+        <a asp-action="Index" class="back-link">
+            â† Back to Categories
+        </a>
+
+        <section class="form-card">
+            <p class="eyebrow">CATEGORY MANAGEMENT</p>
+            <h1>Edit Event Category</h1>
+            <p class="subtitle">
+                Update the category information and availability.
+            </p>
+
+            <form asp-action="Edit" method="post">
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       asp-for="EventCategoryId" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="validation-summary"></div>
+
+                <div class="form-group">
+                    <label asp-for="CategoryName">
+                        Category Name
+                    </label>
+                    <input asp-for="CategoryName" />
+                    <span asp-validation-for="CategoryName"
+                          class="validation-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Description">
+                        Description
+                    </label>
+                    <textarea asp-for="Description"
+                              rows="4"></textarea>
+                    <span asp-validation-for="Description"
+                          class="validation-error"></span>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <input asp-for="IsActive" />
+                    <label asp-for="IsActive">
+                        Category is active
+                    </label>
+                </div>
+
+                <div class="form-actions">
+                    <a asp-action="Index" class="btn btn-light">
+                        Cancel
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        Save Changes
+                    </button>
+                </div>
+            </form>
+        </section>
+    </div>
+

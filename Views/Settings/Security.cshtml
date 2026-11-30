@@ -1,0 +1,102 @@
+
+@model CampusEventRequest.ViewModels.ChangePasswordViewModel
+
+@{
+    ViewData["Title"] = "Account Security";
+}
+
+<div class="page-intro">
+
+    <span class="eyebrow">SYSTEM ADMINISTRATION</span>
+
+    <h1>Account Security</h1>
+
+    <p>Manage your password and protect your account.</p>
+
+</div>
+
+<partial name="_SettingsNavigation" />
+
+<section class="panel settings-card">
+
+    <h2>Change Password</h2>
+
+    <p class="user-muted">
+
+        Enter your current password to verify your identity.
+
+    </p>
+
+    <form asp-action="Security" method="post">
+
+        <div asp-validation-summary="ModelOnly"
+             class="validation-error"></div>
+
+        <div class="user-field">
+
+            <label asp-for="CurrentPassword"></label>
+
+            <input asp-for="CurrentPassword"
+                   type="password"
+                   autocomplete="current-password"
+                   class="user-input" />
+
+            <span asp-validation-for="CurrentPassword"
+                  class="validation-error"></span>
+
+        </div>
+
+        <div class="user-field">
+
+            <label asp-for="NewPassword"></label>
+
+            <input asp-for="NewPassword"
+                   type="password"
+                   autocomplete="new-password"
+                   class="user-input" />
+
+            <span asp-validation-for="NewPassword"
+                  class="validation-error"></span>
+
+        </div>
+
+        <div class="user-field">
+
+            <label asp-for="ConfirmPassword"></label>
+
+            <input asp-for="ConfirmPassword"
+                   type="password"
+                   autocomplete="new-password"
+                   class="user-input" />
+
+            <span asp-validation-for="ConfirmPassword"
+                  class="validation-error"></span>
+
+        </div>
+
+        <div class="request-note">
+
+            Use a strong password with at least eight characters.
+            Your password must also satisfy the system's
+            authentication requirements.
+
+        </div>
+
+        <div class="user-form-actions">
+
+            <button type="submit"
+                    class="user-btn primary-btn">
+
+                Change Password
+
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

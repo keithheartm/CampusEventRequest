@@ -1,0 +1,167 @@
+
+@model IEnumerable<CampusEventRequest.ViewModels.UserManagementViewModel>
+
+@{
+    ViewData["Title"] = "User Management";
+}
+
+<div class="page-intro user-page-heading">
+
+    <div>
+        <span class="eyebrow">ADMINISTRATION</span>
+        <h1>User Management</h1>
+        <p>Manage registered accounts and access permissions.</p>
+    </div>
+
+    <a asp-action="Create" class="user-btn primary-btn">
+        + Add User
+    </a>
+
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="user-alert success-alert">
+        @TempData["Success"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="user-alert error-alert">
+        @TempData["Error"]
+    </div>
+}
+
+<section class="panel">
+
+    <div class="panel-heading">
+        <div>
+            <h2>User Directory</h2>
+            <p class="user-muted">
+                View and manage system users.
+            </p>
+        </div>
+
+        <span class="user-count">
+            @Model.Count() accounts
+        </span>
+    </div>
+
+    <form method="get" class="user-search">
+
+        <input type="search"
+               name="search"
+               value="@ViewBag.Search"
+               placeholder="Search name or email..."
+               aria-label="Search users"
+               class="user-input" />
+
+        <button type="submit"
+                class="user-btn primary-btn">
+            Search
+        </button>
+
+        <a asp-action="Index"
+           class="user-btn secondary-btn">
+            Clear
+        </a>
+
+    </form>
+
+    <div class="table-responsive">
+
+        <table class="user-table">
+
+            <thead>
+                <tr>
+                    <th>Full Name</th>
+                    <th>Email Address</th>
+                    <th>Role</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var user in Model)
+                {
+                    <tr>
+
+                        <td>
+                            <div class="user-person">
+
+                                <span class="user-avatar">
+                                    @user.FirstName.FirstOrDefault()@user.LastName.FirstOrDefault()
+                                </span>
+
+                                <strong>
+                                    @user.FirstName @user.LastName
+                                </strong>
+
+                            </div>
+                        </td>
+
+                        <td>@user.Email</td>
+
+                        <td>
+                            <span class="role-tag @user.Role.ToLowerInvariant()">
+
+                                @(user.Role == "SAOPersonnel"
+                                    ? "SAO Personnel"
+                                    : user.Role)
+
+                            </span>
+                        </td>
+
+                        <td>
+                            @if (user.Role == "Administrator")
+                            {
+                                <span class="user-muted">
+                                    Protected
+                                </span>
+                            }
+                            else
+                            {
+                                <div class="user-actions">
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@user.Id">
+                                        Edit
+                                    </a>
+
+                                    <form asp-action="Delete"
+                                          asp-route-id="@user.Id"
+                                          method="post"
+                                          onsubmit="return confirm('Are you sure you want to delete this account?');">
+
+                                        <button type="submit"
+                                                class="delete-link">
+                                            Delete
+                                        </button>
+
+                                    </form>
+
+                                </div>
+                            }
+                        </td>
+
+                    </tr>
+                }
+
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="4" class="empty-users">
+                            No user accounts found.
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>

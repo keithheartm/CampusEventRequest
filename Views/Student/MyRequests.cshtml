@@ -1,0 +1,216 @@
+
+@model IEnumerable<CampusEventRequest.Models.EventRequest>
+
+@{
+    ViewData["Title"] = "My Requests";
+}
+
+<div class="page-intro user-page-heading">
+
+    <div>
+
+        <span class="eyebrow">REQUEST MANAGEMENT</span>
+
+        <h1>My Requests</h1>
+
+        <p>
+            View and monitor your submitted event applications.
+        </p>
+
+    </div>
+
+    <a asp-action="Create"
+       class="user-btn primary-btn">
+
+        + Submit Request
+
+    </a>
+
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="user-alert success-alert">
+        @TempData["Success"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="user-alert error-alert">
+        @TempData["Error"]
+    </div>
+}
+
+<section class="panel">
+
+    <div class="panel-heading">
+
+        <h2>Submitted Applications</h2>
+
+        <span class="user-count">
+            @Model.Count() records
+        </span>
+
+    </div>
+
+    <form method="get" class="student-filter">
+
+        <input type="search"
+               name="search"
+               value="@ViewBag.Search"
+               class="user-input"
+               placeholder="Search event title..." />
+
+        <select name="status"
+                class="user-input">
+
+            @foreach (var status in new[]
+            {
+                "All", "Pending", "Approved", "Rejected"
+            })
+            {
+                <option value="@status"
+                        selected="@(ViewBag.Status == status)">
+
+                    @(status == "All" ? "All Statuses" : status)
+
+                </option>
+            }
+
+        </select>
+
+        <button type="submit"
+                class="user-btn primary-btn">
+
+            Search
+
+        </button>
+
+        <a asp-action="MyRequests"
+           class="user-btn secondary-btn">
+
+            Reset
+
+        </a>
+
+    </form>
+
+    <div class="table-responsive">
+
+        <table class="user-table student-table">
+
+            <thead>
+
+                <tr>
+                    <th>Event Title</th>
+                    <th>Category</th>
+                    <th>Venue</th>
+                    <th>Event Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+
+                        <td>
+                            <strong>@item.EventTitle</strong>
+                        </td>
+
+                        <td>
+                            @item.EventCategory?.CategoryName
+                        </td>
+
+                        <td>
+                            @item.Venue?.VenueName
+                        </td>
+
+                        <td>
+                            @item.EventStart.ToString("MMM dd, yyyy")
+                        </td>
+
+                        <td>
+                            <span class="status-pill @item.Status.ToLowerInvariant()">
+                                @item.Status
+                            </span>
+                        </td>
+
+                        <td>
+
+                            <div class="user-actions">
+
+                                <a asp-action="Details"
+                                   asp-route-id="@item.EventRequestId">
+
+                                    View
+
+                                </a>
+
+                                @if (item.Status == "Pending")
+                                {
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.EventRequestId">
+
+                                        Edit
+
+                                    </a>
+
+                                    <form asp-action="Delete"
+                                          asp-route-id="@item.EventRequestId"
+                                          method="post"
+                                          onsubmit="return confirm('Delete this pending event request?');">
+
+                                        <button type="submit"
+                                                class="delete-link">
+
+                                            Delete
+
+                                        </button>
+
+                                    </form>
+                                }
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+                }
+
+                @if (!Model.Any())
+                {
+                    <tr>
+
+                        <td colspan="6">
+
+                            <div class="request-empty">
+
+                                <span class="empty-icon">▤</span>
+
+                                <h3>No requests found</h3>
+
+                                <p>
+                                    Submit a new request or change
+                                    your search filters.
+                                </p>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>

@@ -1,0 +1,262 @@
+
+@model IEnumerable<CampusEventRequest.Models.EventRequest>
+
+@{
+    ViewData["Title"] = "SAO Dashboard";
+
+    var total = Model.Count();
+
+    var pending = Model.Count(r => r.Status == "Pending");
+
+    var approved = Model.Count(r => r.Status == "Approved");
+
+    var rejected = Model.Count(r => r.Status == "Rejected");
+}
+
+<div class="page-intro user-page-heading">
+
+    <div>
+
+        <span class="eyebrow">STUDENT AFFAIRS OFFICE</span>
+
+        <h1>Dashboard</h1>
+
+        <p>
+            Monitor and evaluate campus event applications.
+        </p>
+
+    </div>
+
+    <a asp-controller="EventRequests"
+       asp-action="Index"
+       class="user-btn primary-btn">
+
+        Review Requests
+
+    </a>
+
+</div>
+
+<!-- Dashboard Statistics -->
+
+<div class="metric-grid">
+
+    <div class="metric">
+        <span>Total Requests</span>
+        <strong>@total</strong>
+    </div>
+
+    <div class="metric">
+        <span>Pending Review</span>
+        <strong class="pending">@pending</strong>
+    </div>
+
+    <div class="metric">
+        <span>Approved</span>
+        <strong class="approved">@approved</strong>
+    </div>
+
+    <div class="metric">
+        <span>Rejected</span>
+        <strong class="rejected">@rejected</strong>
+    </div>
+
+</div>
+
+<div class="sao-overview-grid">
+
+    <!-- Request Visualization -->
+
+    <section class="panel">
+
+        <h2>Request Distribution</h2>
+
+        @foreach (var item in new[]
+        {
+            ("Approved", approved, "approved"),
+            ("Pending", pending, "pending"),
+            ("Rejected", rejected, "rejected")
+        })
+        {
+            <div class="distribution-row">
+
+                <span>@item.Item1</span>
+
+                <progress class="@item.Item3"
+                          value="@item.Item2"
+                          max="@Math.Max(total, 1)">
+                </progress>
+
+                <span>
+                    @(total == 0
+                        ? "0"
+                        : (100.0 * item.Item2 / total)
+                            .ToString("0.#"))%
+                </span>
+
+            </div>
+        }
+
+    </section>
+
+    <!-- Pending Review Summary -->
+
+    <section class="panel">
+
+        <span class="eyebrow">REQUIRES ATTENTION</span>
+
+        <h2>Pending Applications</h2>
+
+        <strong class="sao-pending-number">
+            @pending
+        </strong>
+
+        <p class="user-muted">
+            Event applications awaiting your evaluation.
+        </p>
+
+        <a asp-controller="EventRequests"
+           asp-action="Index"
+           asp-route-statusFilter="Pending"
+           class="user-btn primary-btn">
+
+            Review Pending Requests
+
+        </a>
+
+    </section>
+
+</div>
+
+<!-- Recent Applications -->
+
+<section class="panel">
+
+    <div class="panel-heading">
+
+        <h2>Recent Applications</h2>
+
+        <a asp-controller="EventRequests"
+           asp-action="Index">
+
+            View all
+
+        </a>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="user-table">
+
+            <thead>
+
+                <tr>
+                    <th>Event Title</th>
+                    <th>Organization</th>
+                    <th>Applicant</th>
+                    <th>Event Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var request in Model.Take(5))
+                {
+                    <tr>
+
+                        <td>
+                            <strong>@request.EventTitle</strong>
+                        </td>
+
+                        <td>
+                            @request.OrganizationName
+                        </td>
+
+                        <td>
+                            @request.User?.FirstName
+                            @request.User?.LastName
+                        </td>
+
+                        <td>
+                            @request.EventStart.ToString("MMM dd, yyyy")
+                        </td>
+
+                        <td>
+
+                            <span class="status-pill @request.Status.ToLowerInvariant()">
+
+                                @request.Status
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <a asp-controller="EventRequests"
+                               asp-action="Details"
+                               asp-route-id="@request.EventRequestId">
+
+                                Review
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+                }
+
+                @if (!Model.Any())
+                {
+                    <tr>
+
+                        <td colspan="6" class="empty-users">
+
+                            No event applications have been submitted yet.
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- Quick Report Access -->
+
+<section class="panel">
+
+    <div class="panel-heading">
+
+        <div>
+
+            <h2>Event Request Reports</h2>
+
+            <p class="user-muted mb-0">
+
+                Generate reports for monitoring and documentation.
+
+            </p>
+
+        </div>
+
+        <a asp-controller="Reports"
+           asp-action="Index"
+           class="user-btn secondary-btn">
+
+            View Reports
+
+        </a>
+
+    </div>
+
+</section>

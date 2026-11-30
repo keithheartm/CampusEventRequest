@@ -1,0 +1,61 @@
+
+@model CampusEventRequest.ViewModels.StudentRequestViewModel
+
+@{
+    ViewData["Title"] = "Edit Request";
+}
+
+<div class="page-intro">
+
+    <span class="eyebrow">EVENT APPLICATION</span>
+
+    <h1>Edit Event Request</h1>
+
+    <p>
+        Update the information and supporting documents
+        of your pending event application.
+    </p>
+
+</div>
+
+<section class="panel request-form-card">
+
+    <form asp-action="Edit"
+          asp-route-id="@Model.EventRequestId"
+          method="post"
+          enctype="multipart/form-data">
+
+        <partial name="_RequestForm" model="Model" />
+
+        <div class="request-note">
+
+            Only pending requests can be modified.
+            Previously uploaded documents will be retained.
+
+        </div>
+
+        <div class="user-form-actions">
+
+            <a asp-action="MyRequests"
+               class="user-btn secondary-btn">
+
+                Cancel
+
+            </a>
+
+            <button type="submit"
+                    class="user-btn primary-btn">
+
+                Save Changes
+
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

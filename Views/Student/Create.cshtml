@@ -1,0 +1,61 @@
+
+@model CampusEventRequest.ViewModels.StudentRequestViewModel
+
+@{
+    ViewData["Title"] = "Submit Request";
+}
+
+<div class="page-intro">
+
+    <span class="eyebrow">EVENT APPLICATION</span>
+
+    <h1>Submit Event Request</h1>
+
+    <p>
+        Complete the required information and attach
+        your supporting documents.
+    </p>
+
+</div>
+
+<section class="panel request-form-card">
+
+    <form asp-action="Create"
+          method="post"
+          enctype="multipart/form-data">
+
+        <partial name="_RequestForm" model="Model" />
+
+        <div class="request-note">
+
+            Please review your information before submitting.
+            Your application will be marked as Pending
+            until evaluated by the Student Affairs Office.
+
+        </div>
+
+        <div class="user-form-actions">
+
+            <a asp-action="MyRequests"
+               class="user-btn secondary-btn">
+
+                Cancel
+
+            </a>
+
+            <button type="submit"
+                    class="user-btn primary-btn">
+
+                Submit Request
+
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

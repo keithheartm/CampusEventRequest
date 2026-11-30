@@ -1,0 +1,261 @@
+
+@model CampusEventRequest.Models.EventRequest
+
+@{
+    ViewData["Title"] = "Request Details";
+}
+
+<div class="page-intro user-page-heading">
+
+    <div>
+
+        <span class="eyebrow">EVENT APPLICATION</span>
+
+        <h1>Request Details</h1>
+
+        <p>
+            Request #@Model.EventRequestId
+        </p>
+
+    </div>
+
+    <a asp-action="MyRequests"
+       class="user-btn secondary-btn">
+
+        Back to Requests
+
+    </a>
+
+</div>
+
+<div class="request-details-grid">
+
+    <section class="panel">
+
+        <div class="panel-heading">
+
+            <h2>Event Information</h2>
+
+            <span class="status-pill @Model.Status.ToLowerInvariant()">
+
+                @Model.Status
+
+            </span>
+
+        </div>
+
+        <div class="detail-item">
+            <span>Event Title</span>
+            <strong>@Model.EventTitle</strong>
+        </div>
+
+        <div class="detail-item">
+            <span>Description</span>
+            <p>@Model.Description</p>
+        </div>
+
+        <div class="detail-grid">
+
+            <div class="detail-item">
+                <span>Category</span>
+                <strong>
+                    @Model.EventCategory?.CategoryName
+                </strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Venue</span>
+                <strong>
+                    @Model.Venue?.VenueName
+                </strong>
+            </div>
+
+
+            <div class="detail-grid">
+
+                <div class="detail-item">
+
+                    <span>Organization Name</span>
+
+                    <strong>@Model.OrganizationName</strong>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <span>Contact Number</span>
+
+                    <strong>@Model.ContactNumber</strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="detail-item">
+                <span>Start Date and Time</span>
+                <strong>
+                    @Model.EventStart.ToString("MMM dd, yyyy - hh:mm tt")
+                </strong>
+            </div>
+
+            <div class="detail-item">
+                <span>End Date and Time</span>
+                <strong>
+                    @Model.EventEnd.ToString("MMM dd, yyyy - hh:mm tt")
+                </strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Expected Attendees</span>
+                <strong>@Model.ExpectedAttendees</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Submitted At</span>
+                <strong>
+                    @Model.SubmittedAt.ToString("MMM dd, yyyy")
+                </strong>
+            </div>
+
+        </div>
+
+        <div class="detail-item">
+
+            <span>Special Requirements</span>
+
+            <p>
+                @(Model.SpecialRequirements ?? "None")
+            </p>
+
+        </div>
+
+        @if (Model.Status == "Pending")
+        {
+            <a asp-action="Edit"
+               asp-route-id="@Model.EventRequestId"
+               class="user-btn primary-btn">
+
+                Edit Request
+
+            </a>
+        }
+
+    </section>
+
+    <div>
+
+        <section class="panel">
+
+            <h2>SAO Feedback</h2>
+
+            @if (string.IsNullOrWhiteSpace(Model.AdminRemarks))
+            {
+                <p class="user-muted">
+                    No feedback has been provided yet.
+                </p>
+            }
+            else
+            {
+                <div class="request-note">
+                    @Model.AdminRemarks
+                </div>
+            }
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Request History</h2>
+
+            <div class="request-timeline">
+
+                @foreach (var history in Model.RequestStatusHistories
+                    .OrderByDescending(h => h.ChangedAt))
+                {
+                    <div class="timeline-item">
+
+                        <span class="timeline-dot"></span>
+
+                        <strong>
+                            @history.NewStatus
+                        </strong>
+
+                        <small>
+                            @history.ChangedAt.ToString("MMM dd, yyyy - hh:mm tt")
+                        </small>
+
+                        <p>@history.Remarks</p>
+
+                    </div>
+                }
+
+                @if (!Model.RequestStatusHistories.Any())
+                {
+                    <p class="user-muted">
+                        No history available.
+                    </p>
+                }
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+<section class="panel">
+
+    <div class="panel-heading">
+
+        <h2>Supporting Documents</h2>
+
+        <span class="user-count">
+            @Model.SupportingDocuments.Count files
+        </span>
+
+    </div>
+
+    @foreach (var document in Model.SupportingDocuments)
+    {
+        <div class="document-row">
+
+            <span class="document-file-icon">
+                PDF
+            </span>
+
+            <div class="document-information">
+
+                <strong>@document.OriginalFileName</strong>
+
+                <small>
+                    @((document.FileSize / 1024.0).ToString("N1")) KB
+
+                    ·
+
+                    @document.UploadedAt.ToString("MMM dd, yyyy")
+                </small>
+
+            </div>
+
+            <a asp-controller="Documents"
+               asp-action="Download"
+               asp-route-id="@document.SupportingDocumentId"
+               class="user-btn secondary-btn">
+
+                Download
+
+            </a>
+
+        </div>
+    }
+
+    @if (!Model.SupportingDocuments.Any())
+    {
+        <p class="user-muted">
+            No supporting documents uploaded.
+        </p>
+    }
+
+</section>
