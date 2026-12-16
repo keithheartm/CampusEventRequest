@@ -50,7 +50,7 @@
         <div class="campus-background" aria-hidden="true"></div>
         <div class="background-overlay" aria-hidden="true"></div>
 
-        <header class="login-header">
+        <header class="login-header-position">
 
             <div class="system-brand">
 
@@ -226,33 +226,43 @@
 
                         <div class="form-group">
 
-                            <label asp-for="Password">
-                                Password
-                            </label>
+                            <div class="login-password-heading">
+
+                                <label asp-for="Password">
+                                    Password
+                                </label>
+
+                                <a asp-controller="Account"
+                                asp-action="ForgotPassword"
+                                class="forgot-password-link">
+                                    Forgot password?
+                                </a>
+
+                            </div>
 
                             <div class="password-wrapper">
 
                                 <svg class="input-icon"
-                                     xmlns="http://www.w3.org/2000/svg"
-                                     width="20"
-                                     height="20"
-                                     viewBox="0 0 24 24"
-                                     fill="none"
-                                     stroke="currentColor"
-                                     stroke-width="1.8"
-                                     stroke-linecap="round"
-                                     stroke-linejoin="round"
-                                     aria-hidden="true">
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="20"
+                                    height="20"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true">
                                     <rect x="4" y="11" width="16" height="10" rx="2"></rect>
                                     <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
                                 </svg>
 
                                 <input asp-for="Password"
-                                       type="password"
-                                       class="form-control"
-                                       id="password"
-                                       placeholder="Enter your password"
-                                       autocomplete="current-password" />
+                                    type="password"
+                                    class="form-control"
+                                    id="password"
+                                    placeholder="Enter your password"
+                                    autocomplete="current-password" />
 
                                 <button type="button"
                                         class="password-toggle"
@@ -265,7 +275,7 @@
                             </div>
 
                             <span asp-validation-for="Password"
-                                  class="field-error"></span>
+                                class="field-error"></span>
 
                         </div>
 
@@ -295,8 +305,11 @@
 
                     </form>
 
-                    <div class="card-bottom-note">
-                        Authorized users only.
+                    <div class="login-register-link">
+                        <span>Don't have an account?</span>
+                        <a asp-controller="Account" asp-action="Register">
+                            Create an account
+                        </a>
                     </div>
 
                 </section>
@@ -305,13 +318,20 @@
 
         </section>
 
-        <footer class="page-footer">
-            <span>
-                &copy; @DateTime.Now.Year Divine Word College of Calapan, Inc.
-            </span>
-            <span>
-                Campus Event Request System
-            </span>
+        <footer class="login-footer-position">
+
+            <div class="login-footer-content">
+
+                <span>
+                    &copy; @DateTime.Now.Year Divine Word College of Calapan, Inc.
+                </span>
+
+                <span>
+                    Campus Event Request System
+                </span>
+
+            </div>
+
         </footer>
 
     </main>

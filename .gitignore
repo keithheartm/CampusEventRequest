@@ -1,5 +1,4 @@
-
-# Build outputs
+﻿# Build outputs
 bin/
 obj/
 publish/
@@ -35,6 +34,7 @@ wwwroot/uploads/
 Uploads/
 
 # Temporary files and backups
+ViewBackup-*/
 LayoutBackup-*/
 *.log
 *.tmp
@@ -43,16 +43,3 @@ LayoutBackup-*/
 # Operating system files
 Thumbs.db
 .DS_Store
-
-# View and layout backups
-ViewBackup-*/
-LayoutBackup-*/
-
-# Build files
-bin/
-obj/
-
-# Private configuration
-secrets.json
-appsettings.Development.json
-appsettings.Local.json

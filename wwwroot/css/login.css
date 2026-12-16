@@ -45,15 +45,39 @@ button {
     cursor: pointer;
 }
 
-.login-page {
+/* Branding placement and alignment only */
+
+.login-header-position {
     position: relative;
-    isolation: isolate;
-    min-height: 100vh;
-    min-height: 100dvh;
     display: flex;
-    flex-direction: column;
-    padding: 28px clamp(18px, 4vw, 56px);
-    overflow: hidden;
+    align-items: center;
+    justify-content: flex-start;
+
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+
+    margin: 0;
+    padding: 20px clamp(16px, 2.2vw, 32px);
+}
+
+.login-header-position > * {
+    position: static;
+    margin: 0;
+    max-width: 100%;
+    min-width: 0;
+}
+
+@media (max-width: 768px) {
+    .login-header-position {
+        padding: 18px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-header-position {
+        padding: 16px;
+    }
 }
 
 .campus-background {
@@ -377,9 +401,13 @@ button {
     box-shadow: 0 0 0 4px rgba(183, 207, 168, 0.13);
 }
 
+/* Password Input */
+
 .password-wrapper .form-control {
     padding-right: 80px;
 }
+
+/* Show/Hide Password Button */
 
 .password-toggle {
     position: absolute;
@@ -392,10 +420,54 @@ button {
     font-size: 0.92rem;
     font-weight: 700;
     padding: 6px 4px;
+    cursor: pointer;
 }
 
 .password-toggle:hover {
     color: #ffffff;
+}
+
+/* Password Label and Forgot Password Alignment */
+
+.login-password-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.login-password-heading label {
+    margin: 0;
+}
+
+/* Forgot Password Link */
+
+.login-password-heading .forgot-password-link {
+    color: var(--sage-2);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: color 0.2s ease;
+}
+
+.login-password-heading .forgot-password-link:hover {
+    color: #ffffff;
+}
+
+.login-password-heading .forgot-password-link:focus-visible {
+    outline: 2px solid var(--sage-2);
+    outline-offset: 4px;
+}
+
+/* Responsive Alignment */
+
+@media (max-width: 480px) {
+    .login-password-heading {
+        gap: 6px;
+    }
 }
 
 .form-options {
@@ -930,5 +1002,89 @@ button {
 
     .feature-pills {
         gap: 18px;
+    }
+}
+/* Account Registration Link */
+
+.login-register-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 18px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #bfcbbb;
+    text-align: center;
+}
+
+.login-register-link a {
+    color: #c4dbb5;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.login-register-link a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.login-register-link a:focus-visible {
+    outline: 2px solid #c4dbb5;
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+/* =========================================
+   RESPONSIVE FOOTER ALIGNMENT
+   ========================================= */
+
+.login-footer-position {
+    position: relative;
+    width: 100%;
+    max-width: none;
+
+    margin: 0;
+    padding: 0 clamp(16px, 2.2vw, 32px);
+
+    box-sizing: border-box;
+}
+
+.login-footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    width: 100%;
+    gap: 12px;
+
+    padding: 16px 0;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+    box-sizing: border-box;
+}
+
+/* Tablet Alignment */
+
+@media (max-width: 768px) {
+    .login-footer-position {
+        padding: 0 20px;
+    }
+}
+
+/* Mobile Alignment */
+
+@media (max-width: 480px) {
+    .login-footer-position {
+        padding: 0 16px;
+    }
+
+    .login-footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
     }
 }
